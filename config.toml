@@ -1,0 +1,53 @@
+# SMTP Tunnel Configuration (unified)
+
+[server]
+listen = "0.0.0.0:587"
+hostname = "mail.example.com"
+cert_file = "server.crt"
+key_file = "server.key"
+log_level = "info"
+max_connections = 1024
+
+[server.tls]
+min_version = "1.2"
+
+# Add users with: smtptunnel-server adduser <name> -c config.toml
+# [[server.users]]
+# username = "alice"
+# secret = "auto-generated-secret"
+# whitelist = ["0.0.0.0/0"]
+# logging = true
+
+[client]
+server = "mail.example.com:587"
+username = ""
+secret = ""
+ca_cert = "ca.crt"
+insecure_skip_verify = false
+reconnect_delay = "2s"
+max_reconnect_delay = "30s"
+
+[[client.socks]]
+listen = "127.0.0.1:1080"
+username = ""
+password = ""
+
+# Port forwarding (TCP or bidirectional UDP)
+# [[client.forward]]
+# listen = "127.0.0.1:8080"
+# forward = "internal-server:80"
+# protocol = "tcp"  # or "udp"
+
+[stealth]
+enabled = false
+min_delay_ms = 50
+max_delay_ms = 500
+padding_sizes = [4096, 8192, 16384, 32768]
+dummy_probability = 0.1
+
+[tunnel]
+heartbeat_interval = "10s"
+idle_timeout = "45s"
+channel_window = 2097152
+max_channels = 1024
+app_encryption = true

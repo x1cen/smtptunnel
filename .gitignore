@@ -1,0 +1,16 @@
+# Rust build output
+/target/
+/dist-release/
+
+# Compiled binaries
+smtptunnel-server
+smtptunnel-client
+
+# Logs and local generated configs/certs
+*.log
+*.key
+*.crt
+config_*.toml
+
+# OS files
+.DS_Store

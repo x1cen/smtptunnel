@@ -1,0 +1,97 @@
+[package]
+name = "smtptunnel"
+version = "3.0.0"
+edition = "2021"
+rust-version = "1.80"
+description = "High-performance covert TCP/UDP tunnel disguised as SMTP STARTTLS traffic"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/x1cen/smtptunnel"
+
+[lib]
+name = "smtptunnel"
+path = "src/lib.rs"
+
+[[bin]]
+name = "smtptunnel-server"
+path = "src/bin/smtptunnel-server.rs"
+
+[[bin]]
+name = "smtptunnel-client"
+path = "src/bin/smtptunnel-client.rs"
+
+[dependencies]
+anyhow = "1.0"
+base64 = "0.22"
+bytes = "1.9"
+chacha20poly1305 = "0.10"
+clap = { version = "4.5", features = ["derive"] }
+hex = "0.4"
+hkdf = "0.12"
+hmac = "0.12"
+ipnet = "2.10"
+rand = { version = "0.8", features = ["small_rng"] }
+rcgen = { version = "0.13", default-features = false, features = ["crypto", "ring", "pem"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pemfile = "2.2"
+serde = { version = "1.0", features = ["derive"] }
+sha2 = "0.10"
+socket2 = { version = "0.5", features = ["all"] }
+subtle = "2.6"
+thiserror = "2.0"
+time = "0.3"
+tokio = { version = "1.42", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "macros", "signal"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }
+toml = "0.8"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+webpki-roots = "0.26"
+zeroize = { version = "1.8", features = ["derive"] }
+
+[dev-dependencies]
+tempfile = "3.14"
+
+[profile.dev.package.ring]
+opt-level = 2
+
+[profile.dev.package.rustls]
+opt-level = 2
+
+[profile.dev.package.chacha20poly1305]
+opt-level = 2
+
+[profile.dev.package.chacha20]
+opt-level = 2
+
+[profile.dev.package.poly1305]
+opt-level = 2
+
+[profile.dev.package.universal-hash]
+opt-level = 2
+
+[profile.dev.package.sha2]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = "symbols"
+panic = "abort"
+
+[lints.rust]
+unsafe_code = "forbid"
+unused_must_use = "deny"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
+module_name_repetitions = "allow"
+missing_errors_doc = "allow"
+missing_panics_doc = "allow"
+must_use_candidate = "allow"
+cast_possible_truncation = "allow"
+cast_sign_loss = "allow"
+cast_lossless = "allow"
+cast_precision_loss = "allow"
+too_many_lines = "allow"
+struct_excessive_bools = "allow"
